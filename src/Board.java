@@ -1,5 +1,5 @@
 /**
- * CPSC 233 W24 Assignment 1 Starter to use to make Board.java
+ * CPSC 233 W24 Assignment 1 use to make Board.java
  * @author Henis Patel
  * @email henis.patel@ucalgary.ca
  * @version 1.0
@@ -26,21 +26,37 @@ public class Board {
         return new int[rows][columns];
     }
     public static int rowCount(int[][] board){
-        return -1;
+        return board.length;
     }
     public static int columnCount(int[][] board){
-        return -1;
+        return board[0].length;
     }
     public static boolean valid(int[][] board, int row, int column){
-        return false;
+        if(row<0 || row>rowCount(board)){
+            return false;
+        } else if (column<0 || column<columnCount(board)) {
+            return false;
+        } else{
+            return true;
+        }
     }
-    public static boolean canPlay(int[][] board, java.lang.Integer col) {
-        return false;
+    public static boolean canPlay(int[][] board, int column) {
+        if(board[0][column]==0){
+            return true;
+        } else{
+            return false;
+        }
     }
-    public static int play(int[][] board, int i, int computer) {
+    public static int play(int[][] board, int column, int piece) {
+        for(int row = board.length-1; row>=0; --row){
+            if(board[row][column]==0){
+                board[row][column] = piece;
+                return row;
+            }
+        }
         return -1;
     }
-    public static int removeLastPlay(int[][] board, java.lang.Integer col) {
+    public static int removeLastPlay(int[][] board, int column) {
         return -1;
     }
     public static boolean full(int[][] board) {
