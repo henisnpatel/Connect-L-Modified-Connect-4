@@ -13,6 +13,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class BoardTest {
 
+    private java.lang.Object Arrays;
+
     /**
      * Used to make a copy of board before functions run, so that verify a function was non-destructive on board is easy
      * @param board The board to make deep copy of

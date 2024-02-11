@@ -3,6 +3,7 @@
  * @author Henis Patel
  * @email henis.patel@ucalgary.ca
  * @version 1.0
+ * UCID 30212728
  */
 public class Board {
 
@@ -21,8 +22,8 @@ public class Board {
 
     //Students should enter their functions below here
 
-    public static int[][] createBoard(int i, int i1) {
-        return 1;
+    public static int[][] createBoard(int rows, int columns) {
+        return new int[rows][columns];
     }
     public static int rowCount(int[][] board){
         return -1;
@@ -57,7 +58,8 @@ public class Board {
     public static boolean winInDiagonalForwardSlash(int[][] board, int piece, int length) {
         return false;
     }
-    public static int[] hint(int[][] board, int human, int length) {
+    public static int[] hint(int[][] board, int piece, int length) {
+        return new int[2];
     }
 
 
