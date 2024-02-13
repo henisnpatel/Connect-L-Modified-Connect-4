@@ -30,6 +30,9 @@ import java.util.*;
  * @author Henis Patel
  * @email henis.patel@ucalgary.ca
  * @version 1.0
+ * UCID 30212728
+ * Date: February 13, 2024
+ * Tutorial 04
  */
 public class Game extends Canvas {
 
