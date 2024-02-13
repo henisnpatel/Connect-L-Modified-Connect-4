@@ -5,7 +5,7 @@ import java.util.Arrays;
  * @email henis.patel@ucalgary.ca
  * @version 1.0
  * UCID 30212728
- * Date: February 12, 2024
+ * Date: February 13, 2024
  * Tutorial 04
  */
 public class Board {
@@ -147,63 +147,66 @@ public class Board {
                 line[count] = column;
                 count++;
                 if (count >= length) {
-                    if (count == length) {
-                        if ((row != (board.length - 1)) && ((board[row + 1][line[count - 1]] == piece) || (board[row + 1][line[0]] == piece)))
-                            return true;
-                        else if ((row > 0) && ((board[row - 1][line[count - 1]] == piece)) || ((board[row - 1][line[0]] == piece)))
-                            return true;
+                    if ((row < (board.length - 1)) && ((board[row + 1][line[count-1]] == piece))) {
+                        return true;
+                    } else if ((row > 0) && ((board[row - 1][line[count-1]] == piece))) {
+                        return true;
                     }
-                    else {
-                        if ((row != (board.length - 1)) && ((board[row + 1][line[count - 1]] == piece) || (board[row + 1][line[0] + 1] == piece)))
-                            return true;
-                        else if ((row > 0) && ((board[row - 1][line[count - 1]] == piece)) || ((board[row - 1][line[0] + 1] == piece)))
-                            return true;
+                    if(count == length) {
+                        startposition = line[0];
+                    } else {
+                        startposition += 1;
+                    }
+                    if ((row < (board.length - 1)) && (board[row + 1][startposition] == piece)) {
+                        return true;
+                    } else if ((row > 0) && ((board[row - 1][startposition] == piece))) {
+                        return true;
                     }
                 }
-            } else{
+            } else {
                 count = 0;
-                startposition = column+1;
             }
         }
         return false;
     }
-/*
-    public static boolean winInRow(int[][] board, int row, int piece, int length) {
-        int c=0, last_l_p=-1, first_l_p=0;
-        for (int j = 0; j < columnCount(board); j++) {
-            if(board[row][j]==piece) {//checking the presence of piece in given row
-                c++;//incrementing the value of sequential count
-                if (c >= length) { //checking if sequential count has attained the length
-                    if (c == length)
-                        first_l_p = first_l_p + 0;//getting the starting position of L-shape at first index
-                    else
-                        first_l_p = first_l_p + 1;//getting the starting position of L-shape if it's not present on first index
-                    last_l_p = j;//getting the ending position of L-shape at last index
-                    if (row > 0 && ((board[row - 1][first_l_p] == piece) || (board[row - 1][last_l_p] == piece)))
-                        return true;// checking the L-shape in upward direction
-                    else if ((row != (board.length - 1)) && ((board[row + 1][first_l_p] == piece) || (board[row + 1][last_l_p] == piece)))
-                        return true;// checking the L-shape in downward direction
-                }
-            }
-            else {//resetting the value of count if sequence is broken
-                c = 0;
-                first_l_p=j+1;
-            }
-        }
-        return false;
-    }
-
- */
 
     /**
      *
-     * @param board
+     * @param board 2d integer array board
      * @param column
      * @param piece
      * @param length
      * @return
      */
     public static boolean winInColumn(int[][] board, int column, int piece, int length) {
+        int count=0;
+        int startposition=0;
+        int[] line = new int[board.length];
+        for (int row = 0; row < rowCount(board); row++) {
+            if(board[row][column]==piece) {
+                line[count] = row;
+                count++;
+                if (count >= length) {
+                    if ((column < (board[0].length - 1)) && ((board[line[count-1]][column+1] == piece))) {
+                        return true;
+                    } else if ((column > 0) && ((board[line[count-1]][column-1] == piece))) {
+                        return true;
+                    }
+                    if(count == length) {
+                        startposition = line[0];
+                    } else {
+                        startposition += 1;
+                    }
+                    if ((column < (board[0].length - 1)) && (board[startposition][column+1] == piece)) {
+                        return true;
+                    } else if ((column > 0) && ((board[startposition][column-1] == piece))) {
+                        return true;
+                    }
+                }
+            } else{
+                count = 0;
+            }
+        }
         return false;
     }
 
@@ -215,16 +218,40 @@ public class Board {
      * @return
      */
     public static boolean winInDiagonalBackslash(int[][] board, int piece, int length) {
-        int count=0;
-        for(int row=0; row <rowCount(board); row++) {
-            for (int column = 0; column < columnCount(board); column++) {
+        for(int row=0; row<rowCount(board); row++) {
+            for (int column=0; column<columnCount(board); column++) {
+                if (board[row][column] == piece){
+                    int count=0;
+                    for(int diagnonl=0; diagnonl<length; diagnonl++) {
+                        int newrow = row + diagnonl;
+                        int newcolumn = column + diagnonl;
+                        if (valid(board, newrow, newcolumn) && (board[newrow][newcolumn] == piece)) {
+                            count++;
+                        } else if (valid(board, newrow, newcolumn) && (board[newrow][newcolumn] != piece)) {
+                            count = 0;
+                        }
 
+                        if (count == length) {
+                            if (valid(board, newrow - 1, newcolumn + 1) && board[newrow - 1][newcolumn + 1] == piece) {
+                                return true;//checking l-shape at starting point in right side
+                            }
+                            else if (valid(board, newrow + 1, newcolumn - 1) && board[newrow + 1][newcolumn - 1] == piece) {
+                                return true;//checking l-shape at starting point in left side
+                            }
+                            else if (valid(board, (newrow + length), (newcolumn + length - 2)) && board[newrow + length][newcolumn + length - 2] == piece) {
+                                return true;//checking l-shape at ending point in left side
+                            }
+                            else if (valid(board, (newrow + length - 2), (newcolumn + length)) && board[newrow + length - 2][newcolumn + length] == piece) {
+                                return true;//checking l-shape at ending point in right side
+                            }
+                        }
+                    }
+                }
             }
         }
-
         return false;
     }
-
+/*
     public static boolean winInDiagonalBackslash(int[][] board, int piece, int length) {
         int c=0;
         for(int i=0;i < rowCount(board);i++) {
@@ -250,7 +277,7 @@ public class Board {
         }
         return false;
     }
-
+*/
     /**
      *
      * @param board
@@ -270,9 +297,20 @@ public class Board {
      * @return
      */
     public static int[] hint(int[][] board, int piece, int length) {
-        return new int[2];
+        int winningrow;
+        for(int column=0; column<columnCount(board); column++){
+            if (canPlay(board, column)){
+                play(board, column, piece);
+                if (won(board, piece, length)){
+                    winningrow = removeLastPlay(board, column);
+                    return new int[]{winningrow, column};
+                } else{
+                    removeLastPlay(board, column);
+                }
+            }
+        }
+        return new int[]{-1,-1};
     }
-
 
     //Students should enter their functions above here
     /**
