@@ -139,32 +139,32 @@ public class Board {
      * @return whether sequence has been made in horizontal direction or not
      */
     public static boolean winInRow(int[][] board, int row, int piece, int length) {
-        int count=0;
-        int startposition=0;
-        int[] line = new int[board[0].length];
+        int count=0;//keeps track of how the sequence of same pieces in a row
+        int startposition=0;//saves the value of the starting position of the sequence
+        int[] line = new int[board[0].length];//array used to store the column positions of the sequence
         for (int column = 0; column < columnCount(board); column++) {
-            if(board[row][column]==piece) {
-                line[count] = column;
+            if(board[row][column]==piece) {//if piece is found then everything below executes
+                line[count] = column;//stores the column positions of the pieces in array and can be used anytime
                 count++;
-                if (count >= length) {
+                if (count >= length) {//checks if the desired length of the sequence is satisfied
                     if ((row < (board.length - 1)) && ((board[row + 1][line[count-1]] == piece))) {
-                        return true;
+                        return true;//checks for the perpendicular piece on the end of the sequence below the sequence row
                     } else if ((row > 0) && ((board[row - 1][line[count-1]] == piece))) {
-                        return true;
+                        return true;//checks for the perpendicular piece on the end of the sequence above the sequence row
                     }
                     if(count == length) {
-                        startposition = line[0];
+                        startposition = line[0];//stores the position of when the first piece of the sequence is found
                     } else {
-                        startposition += 1;
+                        startposition += 1;//if perpendicular piece is not at the starting position then checks the one beside it
                     }
                     if ((row < (board.length - 1)) && (board[row + 1][startposition] == piece)) {
-                        return true;
+                        return true;//checks for the perpendicular piece on the start of the sequence below the sequence row
                     } else if ((row > 0) && ((board[row - 1][startposition] == piece))) {
-                        return true;
+                        return true;//checks for the perpendicular piece on the start of the sequence above the sequence row
                     }
                 }
             } else {
-                count = 0;
+                count = 0;//if sequence breaks because of not having a piece there then resets the counting variable
             }
         }
         return false;
@@ -173,38 +173,39 @@ public class Board {
     /**
      *
      * @param board 2d integer array board
-     * @param column
-     * @param piece
-     * @param length
-     * @return
+     * @param column column index of given sequence
+     * @param piece either the red or blue piece
+     * @param length length of the winning long side on the L shape
+     * @return whether sequence has been made in vertical direction or not
+     *
      */
     public static boolean winInColumn(int[][] board, int column, int piece, int length) {
-        int count=0;
-        int startposition=0;
-        int[] line = new int[board.length];
+        int count=0;//keeps track of how the sequence of same pieces in a row
+        int startposition=0;//saves the value of the starting position of the sequence
+        int[] line = new int[board.length];//array used to store the row positions of the sequence
         for (int row = 0; row < rowCount(board); row++) {
-            if(board[row][column]==piece) {
-                line[count] = row;
+            if(board[row][column]==piece) {//if piece is found then everything below executes
+                line[count] = row;//stores the row positions of the pieces in array and can be used anytime
                 count++;
-                if (count >= length) {
-                    if ((column < (board[0].length - 1)) && ((board[line[count-1]][column+1] == piece))) {
-                        return true;
-                    } else if ((column > 0) && ((board[line[count-1]][column-1] == piece))) {
-                        return true;
+                if (count >= length) {//checks if the desired length of the sequence is satisfied
+                    if ((column < (board[0].length - 1)) && ((board[line[count-1]][column + 1] == piece))) {
+                        return true;//checks for the perpendicular piece on the end of the sequence right of the sequence column
+                    } else if ((column > 0) && ((board[line[count-1]][column - 1] == piece))) {
+                        return true;//checks for the perpendicular piece on the end of the sequence left the sequence column
                     }
                     if(count == length) {
-                        startposition = line[0];
+                        startposition = line[0];//stores the position of when the first piece of the sequence is found
                     } else {
-                        startposition += 1;
+                        startposition += 1;//if perpendicular piece is not at the starting position then checks the one beside it
                     }
-                    if ((column < (board[0].length - 1)) && (board[startposition][column+1] == piece)) {
-                        return true;
-                    } else if ((column > 0) && ((board[startposition][column-1] == piece))) {
-                        return true;
+                    if ((column < (board[0].length - 1)) && (board[startposition][column + 1] == piece)) {
+                        return true;//checks for the perpendicular piece on the start of the sequence right the sequence column
+                    } else if ((column > 0) && ((board[startposition][column - 1] == piece))) {
+                        return true;//checks for the perpendicular piece on the start of the sequence left the sequence column
                     }
                 }
-            } else{
-                count = 0;
+            } else {
+                count = 0;//if sequence breaks because of not having a piece there then resets the counting variable
             }
         }
         return false;
@@ -212,104 +213,110 @@ public class Board {
 
     /**
      *
-     * @param board
-     * @param piece
-     * @param length
-     * @return
+     * @param board 2d integer array
+     * @param piece either the red or the blue piece
+     * @param length length of the sequence
+     * @return whether sequence has been made in diagnol blackslash direction or not
      */
-    public static boolean winInDiagonalBackslash(int[][] board, int piece, int length) {
-        for(int row=0; row<rowCount(board); row++) {
-            for (int column=0; column<columnCount(board); column++) {
-                if (board[row][column] == piece){
-                    int count=0;
-                    for(int diagnonl=0; diagnonl<length; diagnonl++) {
-                        int newrow = row + diagnonl;
-                        int newcolumn = column + diagnonl;
-                        if (valid(board, newrow, newcolumn) && (board[newrow][newcolumn] == piece)) {
-                            count++;
-                        } else if (valid(board, newrow, newcolumn) && (board[newrow][newcolumn] != piece)) {
-                            count = 0;
-                        }
 
-                        if (count == length) {
-                            if (valid(board, newrow - 1, newcolumn + 1) && board[newrow - 1][newcolumn + 1] == piece) {
-                                return true;//checking l-shape at starting point in right side
+    public static boolean winInDiagonalBackslash(int[][] board, int piece, int length) {
+        for(int row = 0;row < rowCount(board);row++) {
+            for (int column = 0; column < columnCount(board); column++) {
+                if (board[row][column] == piece) {
+                    int startingrow = 0;
+                    int startingcolumn = 0;
+                    int count = 0;
+                    for (int diagnol = 0; diagnol < length; diagnol++) {
+                        int newrow = row + diagnol;
+                        int newcolumn = column + diagnol;
+                        if (valid(board, newrow, newcolumn) && board[newrow][newcolumn] == piece) {
+                            count++;
+                            if (count == 1) {
+                                startingrow = newrow;
+                                startingcolumn = newcolumn;
                             }
-                            else if (valid(board, newrow + 1, newcolumn - 1) && board[newrow + 1][newcolumn - 1] == piece) {
-                                return true;//checking l-shape at starting point in left side
+                            if (count == length) {
+                                if (valid(board, startingrow - 1, startingcolumn + 1) && board[startingrow - 1][startingcolumn + 1] == piece)
+                                    return true;
+                                else if (valid(board, startingrow + 1, startingcolumn - 1) && board[startingrow + 1][startingcolumn - 1] == piece)
+                                    return true;
+                                else if (valid(board, (newrow - 1), (newcolumn + 1)) && board[newrow - 1][newcolumn + 1] == piece)
+                                    return true;
+                                else if (valid(board, (newrow + 1), (newcolumn - 1)) && board[newrow + 1][newcolumn - 1] == piece)
+                                    return true;
                             }
-                            else if (valid(board, (newrow + length), (newcolumn + length - 2)) && board[newrow + length][newcolumn + length - 2] == piece) {
-                                return true;//checking l-shape at ending point in left side
-                            }
-                            else if (valid(board, (newrow + length - 2), (newcolumn + length)) && board[newrow + length - 2][newcolumn + length] == piece) {
-                                return true;//checking l-shape at ending point in right side
-                            }
-                        }
+                        } else
+                            count = 0;
                     }
                 }
             }
         }
         return false;
     }
-/*
-    public static boolean winInDiagonalBackslash(int[][] board, int piece, int length) {
-        int c=0;
-        for(int i=0;i < rowCount(board);i++) {
-            for (int j = 0; j < columnCount(board); j++) {
-                int first_l_p_row = i;//getting the starting position of L-shape at first index
-                int first_l_p_column = j;//getting the ending position of L-shape at last index
-                for (int k = 0; k < length; k++) {//running the loop for checking sequential pieces in backslash diagonal
-                    if (valid(board, first_l_p_row + k, first_l_p_column + k) && (board[first_l_p_row + k][first_l_p_column + k] == piece))
-                        c++;//counting the sequence
-                }
-                if (c == length) {
-                    if (valid(board, first_l_p_row - 1, first_l_p_column + 1) && board[first_l_p_row - 1][first_l_p_column + 1] == piece)
-                        return true;//checking l-shape at starting point in right side
-                    if (valid(board, first_l_p_row + 1, first_l_p_column - 1) && board[first_l_p_row + 1][first_l_p_column - 1] == piece)
-                        return true;//checking l-shape at starting point in left side
-                    if (valid(board, (first_l_p_row + length), (first_l_p_column + length - 2)) && board[first_l_p_row + length][first_l_p_column + length - 2] == piece)
-                        return true;//checking l-shape at ending point in left side
-                    if (valid(board, (first_l_p_row + length - 2), (first_l_p_column + length)) && board[first_l_p_row + length - 2][first_l_p_column + length] == piece)
-                        return true;//checking l-shape at ending point in right side
-                }
-                c = 0;//resetting the count if sequence is broken
-            }
-        }
-        return false;
-    }
-*/
     /**
      *
-     * @param board
-     * @param piece
-     * @param length
-     * @return
+     * @param board 2d integer array
+     * @param piece either the red or the blue piece
+     * @param length length of the sequence
+     * @return whether sequence has been made in diagnol forwardslash direction or not
      */
     public static boolean winInDiagonalForwardSlash(int[][] board, int piece, int length) {
+        for(int row = 0;row < rowCount(board);row++) {
+            for (int column = columnCount(board)-1;column>=0; column--) {
+                if (board[row][column] == piece) {
+                    int startingrow = 0;
+                    int startingcolumn = 0;
+                    int count = 0;
+                    for (int diagnol = 0; diagnol < length; diagnol++) {
+                        int newrow = row + diagnol;
+                        int newcolumn = column - diagnol;
+                        if (valid(board, newrow, newcolumn) && board[newrow][newcolumn] == piece) {
+                            count++;
+                            if (count == 1) {
+                                startingrow = newrow;
+                                startingcolumn = newcolumn;
+                            }
+                            if (count == length) {
+                                if (valid(board, startingrow + 1, startingcolumn + 1) && board[startingrow + 1][startingcolumn + 1] == piece)
+                                    return true;
+                                else if (valid(board, startingrow - 1, startingcolumn - 1) && board[startingrow - 1][startingcolumn - 1] == piece)
+                                    return true;
+                                else if (valid(board, (newrow + 1), (newcolumn + 1)) && board[newrow + 1][newcolumn + 1] == piece)
+                                    return true;
+                                else if (valid(board, (newrow - 1), (newcolumn - 1)) && board[newrow - 1][newcolumn - 1] == piece)
+                                    return true;
+                            }
+                        } else
+                            count = 0; // resets the sequence count
+                    }
+                }
+            }
+        }
         return false;
     }
 
     /**
      *
-     * @param board
-     * @param piece
-     * @param length
-     * @return
+     * @param board 2d integer array board
+     * @param piece either the red of the blue piece
+     * @param length length of the winning sequence
+     * @return a coordinate on the board where the player can win in one move or -1,-1 if there is no hint
      */
-    public static int[] hint(int[][] board, int piece, int length) {
-        int winningrow;
-        for(int column=0; column<columnCount(board); column++){
-            if (canPlay(board, column)){
-                play(board, column, piece);
+    public static int[] hint(int[][] board, int piece, int length){
+        int[] hintcoordinate = {-1, -1};
+        for(int cols = 0; cols < board[0].length; cols++){
+            if (canPlay(board, cols)){
+                play(board, cols, piece);
                 if (won(board, piece, length)){
-                    winningrow = removeLastPlay(board, column);
-                    return new int[]{winningrow, column};
-                } else{
-                    removeLastPlay(board, column);
+                    hintcoordinate[0] = removeLastPlay(board,cols);
+                    hintcoordinate[1] = cols;
+                    return(hintcoordinate);
+                } else {
+                    removeLastPlay(board,cols);
                 }
             }
         }
-        return new int[]{-1,-1};
+        return(hintcoordinate);
     }
 
     //Students should enter their functions above here
